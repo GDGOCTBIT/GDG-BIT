@@ -6,7 +6,7 @@ const { serverError } = require('../utils/crudFactory.js');
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const siteSettings = async () => (await Settings.findOne({ key: 'site' })) || new Settings({ key: 'site' });
 const person = (u) => (u ? {
-    name: [u.firstName, u.lastName].filter(Boolean).join(' '), avatar: u.avatar?.url || '', registered: !!u.isVerified,
+    id: String(u._id), name: [u.firstName, u.lastName].filter(Boolean).join(' '), avatar: u.avatar?.url || '', registered: !!u.isVerified,
 } : { name: '', avatar: '', registered: false });
 
 // Everyone with admin access: owners (ADMIN_EMAILS), people granted from the dashboard, and pending invites.

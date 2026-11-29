@@ -12,6 +12,7 @@ const members = require("../controllers/membersController.js");
 
 const audit = require('../middleware/activityLog');
 const ActivityLog = require('../models/activityLogModel');
+const articles = require('../controllers/articleController');
 const router = express.Router();
 router.use("/admin", isLoginToken, isAdmin);
 
@@ -35,6 +36,11 @@ const crudRoutes = (path, h) => {
     router.delete(`/admin/${path}/:id`, audit(`Deleted ${path.slice(0, -1)}`), h.remove);
 };
 crudRoutes("projects", c.projects);
+router.post('/admin/articles/image', linkUpload, articles.uploadInlineImage);
+router.get('/admin/articles', articles.admin.list);
+router.post('/admin/articles', singleUpload, articles.setWriter, audit('Added article'), articles.admin.create);
+router.put('/admin/articles/:id', singleUpload, articles.setWriter, audit('Updated article'), articles.admin.update);
+router.delete('/admin/articles/:id', audit('Deleted article'), articles.admin.remove);
 
 router.get("/admin/team", team.adminList);
 router.put("/admin/team/:key", audit('Updated team card', 'team'), team.adminSave);

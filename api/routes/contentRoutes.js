@@ -5,6 +5,7 @@ const gallery = require("../controllers/galleryController.js");
 const settings = require("../controllers/settingsController.js");
 const { listEvents, listTeam, listProjects } = require("../controllers/contentController.js");
 
+const articles = require('../controllers/articleController');
 const router = express.Router();
 
 // Public lists change rarely: let the CDN keep them for 30s and serve a stale copy while it refreshes.
@@ -18,6 +19,9 @@ router.use(["/events", "/team", "/projects", "/gallery", "/settings", "/links", 
     }
     next();
 });
+
+router.get('/dev-daily', articles.list);
+router.get('/dev-daily/:id', articles.get);
 
 // Public, read-only
 router.get("/events", listEvents);
