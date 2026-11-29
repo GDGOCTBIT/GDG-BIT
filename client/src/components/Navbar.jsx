@@ -58,10 +58,10 @@ export const Navbar = () => {
   return (
     <header className='fixed top-0 inset-x-0 z-50 glass-bar'>
       <div className='wrap'>
-        <nav className='h-16 flex items-center justify-between gap-2'>
+        <nav className='relative h-16 flex items-center justify-between gap-2'>
           <Logo compact />
 
-          <div className='hidden lg:flex items-center gap-1'>
+          <div className='hidden xl:flex items-center gap-1 absolute left-1/2 -translate-x-1/2'>
             {navData.map(item => (
               <NavLink key={item.id} to={item.link} className={linkClass}>
                 {item.name}
@@ -112,7 +112,7 @@ export const Navbar = () => {
             )}
 
             <button
-              className='lg:hidden btn btn-ghost btn-icon'
+              className='xl:hidden btn btn-ghost btn-icon'
               onClick={() => setMenuOpen(o => !o)}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
@@ -124,7 +124,7 @@ export const Navbar = () => {
       </div>
 
       {menuOpen && (
-        <div className='lg:hidden fixed inset-x-0 top-16 bottom-0 bg-[var(--bg)] overflow-y-auto'>
+        <div className='xl:hidden fixed inset-x-0 top-16 bottom-0 bg-[var(--bg)] overflow-y-auto'>
           <div className='wrap py-6 flex flex-col gap-2'>
             {[{ id: 'home', name: 'Home', link: '/' }, ...navData].map((item, i) => (
               <NavLink
@@ -137,7 +137,7 @@ export const Navbar = () => {
               >
                 {item.name}
                 <span className='w-4 h-4 rounded-full border-2 border-[var(--outline)]'
-                  style={{ background: ['var(--blue)', 'var(--red)', 'var(--yellow)', 'var(--green)', 'var(--blue)'][i] }} />
+                  style={{ background: ['var(--blue)', 'var(--red)', 'var(--yellow)', 'var(--green)', 'var(--blue)', 'var(--red)', 'var(--yellow)'][i] }} />
               </NavLink>
             ))}
             {!user ? (

@@ -3,5 +3,6 @@ export const navData = [
   { id: 1, name: 'Gallery', link: '/gallery' },
   { id: 2, name: 'Team', link: '/team' },
   { id: 3, name: 'Projects', link: '/projects' },
-  { id: 4, name: 'Archive', link: '/archive' }
+  { id: 4, name: 'Archive', link: '/archive' },
+  { id: 5, name: 'Dev Daily', link: '/dev-daily' }
 ]

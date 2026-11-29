@@ -13,6 +13,8 @@ const Member = lazy(() => import('./pages/Member'))
 const Gallery = lazy(() => import('./pages/Gallery'))
 const Projects = lazy(() => import('./pages/Projects'))
 const Links = lazy(() => import('./pages/Links'))
+const DevDaily = lazy(() => import('./pages/DevDaily'))
+const DevArticle = lazy(() => import('./pages/DevArticle'))
 const Profile = lazy(() => import('./pages/Profile'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const VerifyCertificate = lazy(() => import('./pages/Certificate/VerifyCertificate'))
@@ -62,6 +64,8 @@ function App () {
         <Route path='/members' element={<Navigate to='/' replace />} />
         <Route path='/members/:id' element={<Member />} />
         <Route path='/projects' element={<Projects />} />
+        <Route path='/dev-daily' element={<DevDaily />} />
+        <Route path='/dev-daily/:id' element={<DevArticle />} />
         <Route path='/links' element={<Links />} />
         <Route path='/profile' element={<Profile />} />
         <Route path='/admin' element={<Admin />} />
