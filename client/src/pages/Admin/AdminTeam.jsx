@@ -5,6 +5,7 @@ import { api } from '../../utils/api'
 
 const LINKS = [['website', 'Website'], ['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['twitter', 'X / Twitter'], ['instagram', 'Instagram']]
 const TEXT = [['name', 'Name'], ['role', 'Role'], ['team', 'Group']]
+const GROUPS = ['Organizers', 'Leads', 'Core', 'Rookie']
 
 /**
  * Edit how any team member / lead is shown on the Team page. Blank fields keep the details from the GDG
@@ -77,10 +78,11 @@ export default function AdminTeam () {
             className='card !rounded-b-none sm:!rounded-[var(--radius)] w-full sm:max-w-lg max-h-[92dvh] !overflow-y-auto p-5 sm:p-6 flex flex-col gap-4'>
             <h3 className='text-lg font-medium'>Edit {editing.original?.name}</h3>
             <p className='text-xs text-[var(--muted)] -mt-2'>Leave a field blank to keep the original shown in grey.{editing.userEmail && ' Links on a linked account are shared with its public member page.'}</p>
+            <datalist id='t-groups'>{GROUPS.map(g => <option key={g} value={g} />)}</datalist>
             {[...TEXT, ...LINKS].map(([k, label]) => (
               <div key={k}>
                 <label className='label' htmlFor={`t-${k}`}>{label}</label>
-                <input id={`t-${k}`} className='field' value={form[k] || ''} placeholder={editing.original?.[k] || ''}
+                <input id={`t-${k}`} className='field' value={form[k] || ''} placeholder={editing.original?.[k] || ''} list={k === 'team' ? 't-groups' : undefined}
                   onChange={e => setForm({ ...form, [k]: e.target.value })} />
               </div>
             ))}
