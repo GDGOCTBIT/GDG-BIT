@@ -10,6 +10,7 @@ import AdminAdmins from './AdminAdmins'
 import AdminTeam from './AdminTeam'
 import AdminMembers from './AdminMembers'
 import AdminLinks from './AdminLinks'
+import AdminLogs from './AdminLogs'
 
 const thumb = i =>
   <img src={i.image?.url || '/user.svg'} alt='' className='w-10 h-10 rounded-lg object-cover bg-[var(--sunken)]' />
@@ -56,7 +57,7 @@ function Overview () {
   )
 }
 
-const TABS = [['overview', 'Overview'], ['certs', 'Certificates'], ['gallery', 'Gallery'], ['projects', 'Projects'], ['team', 'Team'], ['members', 'Members'], ['settings', 'Social links'], ['links', 'Links'], ['admins', 'Admins']]
+const TABS = [['overview', 'Overview'], ['certs', 'Certificates'], ['gallery', 'Gallery'], ['projects', 'Projects'], ['team', 'Team'], ['members', 'Members'], ['settings', 'Social links'], ['links', 'Links'], ['admins', 'Admins'], ['logs', 'Logs']]
 
 export default function Admin () {
   const { user, verifyLoading } = useAuthStore()
@@ -89,7 +90,7 @@ export default function Admin () {
         ))}
       </div>
 
-      {tab === 'overview' ? <Overview /> : tab === 'certs' ? <Certificates /> : tab === 'gallery' ? <AdminGallery /> : tab === 'settings' ? <AdminSettings /> : tab === 'links' ? <AdminLinks /> : tab === 'team' ? <AdminTeam /> : tab === 'members' ? <AdminMembers /> : tab === 'admins' ? <AdminAdmins /> : <ResourceManager key={tab} config={CONFIGS[tab]} />}
+      {tab === 'overview' ? <Overview /> : tab === 'certs' ? <Certificates /> : tab === 'gallery' ? <AdminGallery /> : tab === 'settings' ? <AdminSettings /> : tab === 'links' ? <AdminLinks /> : tab === 'team' ? <AdminTeam /> : tab === 'members' ? <AdminMembers /> : tab === 'admins' ? <AdminAdmins /> : tab === 'logs' ? <AdminLogs /> : <ResourceManager key={tab} config={CONFIGS[tab]} />}
     </div>
   )
 }

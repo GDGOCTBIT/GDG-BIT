@@ -14,6 +14,7 @@ const {
 const { isLoginToken, isRegisterToken, isForgotToken } = require("../middleware/auth.js");
 const singleUpload = require("../middleware/multer.js");
 
+const audit = require('../middleware/activityLog');
 const router = express.Router();
 
 router.post("/login", userLogin);
@@ -22,7 +23,7 @@ router.get("/load-user", isLoginToken, loadUser);
 router.post("/register-credential", userRegisterCredential);
 router.get("/register-resend-otp", isRegisterToken, userRegisterResendOTP);
 router.get("/register-verify-otp", isRegisterToken, userRegisterVerifyOTP);
-router.post("/register-details", isRegisterToken, singleUpload, userRegisterDetails);
+router.post("/register-details", isRegisterToken, singleUpload, audit('Member registered', 'self'), userRegisterDetails);
 
 router.post("/forgot-email-verify", forgotEmailVerify);
 router.post("/forgot-resend-otp", forgotResendOTP);

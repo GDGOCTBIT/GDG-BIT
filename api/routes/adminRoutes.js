@@ -10,48 +10,61 @@ const admins = require("../controllers/adminUsersController.js");
 const team = require("../controllers/teamController.js");
 const members = require("../controllers/membersController.js");
 
+const audit = require('../middleware/activityLog');
+const ActivityLog = require('../models/activityLogModel');
 const router = express.Router();
 router.use("/admin", isLoginToken, isAdmin);
 
 router.get("/admin/stats", c.stats);
+router.get('/admin/logs', async (req, res) => {
+    try {
+        const page = Math.min(10000, Math.max(1, parseInt(req.query.page, 10) || 1));
+        const limit = 30;
+        const [items, total] = await Promise.all([
+            ActivityLog.find().sort({ createdAt: -1, _id: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+            ActivityLog.countDocuments(),
+        ]);
+        res.json({ success: true, items, page, total, limit });
+    } catch (err) { res.status(500).json({ success: false, msg: 'Could not load activity logs.' }); }
+});
 
 const crudRoutes = (path, h) => {
     router.get(`/admin/${path}`, h.list);
-    router.post(`/admin/${path}`, singleUpload, h.create);
-    router.put(`/admin/${path}/:id`, singleUpload, h.update);
-    router.delete(`/admin/${path}/:id`, h.remove);
+    router.post(`/admin/${path}`, singleUpload, audit(`Added ${path.slice(0, -1)}`), h.create);
+    router.put(`/admin/${path}/:id`, singleUpload, audit(`Updated ${path.slice(0, -1)}`), h.update);
+    router.delete(`/admin/${path}/:id`, audit(`Deleted ${path.slice(0, -1)}`), h.remove);
 };
 crudRoutes("projects", c.projects);
 
 router.get("/admin/team", team.adminList);
-router.put("/admin/team/:key", team.adminSave);
-router.delete("/admin/team/:key", team.adminReset);
+router.put("/admin/team/:key", audit('Updated team card', 'team'), team.adminSave);
+router.delete("/admin/team/:key", audit('Reset team card', 'team'), team.adminReset);
 
 router.get("/admin/members", members.adminList);
-router.put("/admin/members/:id", members.adminSave);
-router.delete("/admin/members/:id", members.adminRemove);
+router.put("/admin/members/:id", audit('Updated member', 'member'), members.adminSave);
+router.delete("/admin/members/:id", audit('Deleted member', 'member'), members.adminRemove);
 
 router.get("/admin/certs", c.listCerts);
-router.post("/admin/certs", c.createCert);
-router.post("/admin/certs/bulk", c.bulkCerts);
-router.put("/admin/certs/:id", c.updateCert);
-router.delete("/admin/certs/:id", c.deleteCert);
+router.post("/admin/certs", audit('Issued certificate'), c.createCert);
+router.post("/admin/certs/bulk", audit('Issued certificates'), c.bulkCerts);
+router.put("/admin/certs/:id", audit('Updated certificate'), c.updateCert);
+router.delete("/admin/certs/:id", audit('Deleted certificate'), c.deleteCert);
 
 router.get("/admin/admins", admins.list);
-router.post("/admin/admins", admins.add);
-router.delete("/admin/admins/:email", admins.remove);
+router.post("/admin/admins", audit('Added admin'), admins.add);
+router.delete("/admin/admins/:email", audit('Removed admin'), admins.remove);
 router.get("/admin/settings", settings.adminSettings);
-router.put("/admin/settings", settings.saveSettings);
+router.put("/admin/settings", audit('Updated site settings'), settings.saveSettings);
 router.post("/admin/links/preview", settings.linkPreview);
 router.post("/admin/links/image", linkUpload, settings.uploadLinkImage);
-router.post("/admin/gallery", galleryUpload, gallery.create);
-router.put("/admin/gallery/:id", gallery.update);
-router.delete("/admin/gallery/:id", gallery.remove);
+router.post("/admin/gallery", galleryUpload, audit('Added gallery photo'), gallery.create);
+router.put("/admin/gallery/:id", audit('Updated gallery photo'), gallery.update);
+router.delete("/admin/gallery/:id", audit('Deleted gallery photo'), gallery.remove);
 
 router.get("/admin/cert-templates", c.listTemplates);
-router.post("/admin/cert-templates", singleUpload, c.saveTemplate);
-router.put("/admin/cert-templates/:id", singleUpload, c.saveTemplate);
-router.delete("/admin/cert-templates/:id", c.deleteTemplate);
-router.post("/admin/cert-batches", c.generateBatch);
+router.post("/admin/cert-templates", singleUpload, audit('Saved certificate template'), c.saveTemplate);
+router.put("/admin/cert-templates/:id", singleUpload, audit('Saved certificate template'), c.saveTemplate);
+router.delete("/admin/cert-templates/:id", audit('Deleted certificate template'), c.deleteTemplate);
+router.post("/admin/cert-batches", audit('Generated certificate batch'), c.generateBatch);
 
 module.exports = router;
