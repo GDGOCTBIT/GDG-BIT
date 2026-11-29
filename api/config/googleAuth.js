@@ -3,7 +3,7 @@ const { Strategy: GoogleStrategy } = require('passport-google-oauth20')
 const User = require('../models/userModel.js')
 const cloudinary = require('cloudinary')
 
-passport.use(
+if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) passport.use(
   new GoogleStrategy(
     {
       clientID: process.env.GOOGLE_CLIENT_ID,

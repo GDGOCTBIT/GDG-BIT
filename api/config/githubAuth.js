@@ -15,7 +15,7 @@ const verifiedEmail = (profile) => {
     return pick ? pick.value.toLowerCase() : null;
 };
 
-passport.use(
+if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) passport.use(
     new GitHubStrategy(
         {
             clientID: process.env.GITHUB_CLIENT_ID,
