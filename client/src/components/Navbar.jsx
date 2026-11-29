@@ -61,7 +61,7 @@ export const Navbar = () => {
         <nav className='relative h-16 flex items-center justify-between gap-2'>
           <Logo compact />
 
-          <div className='hidden xl:flex items-center gap-1 absolute left-1/2 -translate-x-1/2'>
+          <div className='hidden xl:flex items-center gap-1'>
             {navData.map(item => (
               <NavLink key={item.id} to={item.link} className={linkClass}>
                 {item.name}
