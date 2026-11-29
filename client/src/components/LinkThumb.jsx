@@ -31,7 +31,7 @@ export default function LinkThumb ({ link, className = '' }) {
       }}
     >
       <span className='w-9 h-9 rounded-full bg-white border-2 border-[var(--black)] flex items-center justify-center font-bold text-lg'>{initial}</span>
-      <span className='mono text-[11px] truncate max-w-full'>{host || 'gdgocbit.com'}</span>
+      <span className='mono text-[11px] truncate max-w-full'>{host || 'GDG on Campus BIT'}</span>
     </span>
   )
 }
