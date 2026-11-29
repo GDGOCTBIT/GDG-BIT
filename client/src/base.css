@@ -815,3 +815,68 @@ textarea.field {
   .lift:hover { transform: none; box-shadow: none; }
   .stack-card:hover .card { transform: none; box-shadow: 5px 5px 0 var(--outline); }
 }
+
+/* Team lanyards */
+.lanyard-rail { position: relative; max-width: 960px; margin: 24px auto 0; }
+.lanyard-bar { position: absolute; top: 12px; left: 0; right: 0; height: 9px; border-radius: 9px; background: linear-gradient(#eee, #a3a3a3 48%, #666); box-shadow: 0 3px 5px #0003; }
+.lanyard-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px 32px; }
+.lanyard-slot { width: 190px; padding-top: calc(122px + var(--lanyard-drop)); position: relative; flex: 0 0 190px; }
+.lanyard-strap { position: absolute; top: 15px; left: calc(50% - 6px); width: 12px; height: calc(75px + var(--lanyard-drop)); background: repeating-linear-gradient(45deg, transparent 0 3px, #fff3 3px 4px), var(--lanyard-color); box-shadow: 2px 2px 4px #0003; border-inline: 1px dashed #fff8; }
+.lanyard-strap::before { content: ''; position: absolute; top: -9px; left: -2px; width: 14px; height: 19px; border: 2px solid #aaa; border-radius: 50%; }
+.lanyard-strap span { position: absolute; bottom: -13px; left: -6px; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #999, #222 70%); border: 2px solid #777; }
+.lanyard-cord { position: absolute; top: calc(100px + var(--lanyard-drop)); left: 50%; width: 2px; height: calc(19px + var(--pull, 0px)); background: #aaa; transform-origin: top; }
+.lanyard-clip { position: absolute; z-index: 2; top: calc(114px + var(--lanyard-drop)); left: calc(50% - 12px); width: 24px; height: 17px; border-radius: 4px; background: linear-gradient(90deg, #888, #eee, #777); }
+.lanyard-card { position: relative; height: 280px; perspective: 900px; }
+.lanyard-face { position: absolute; inset: 0; width: 100%; border: 2px solid var(--outline); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface); color: var(--ink); box-shadow: 2px 8px 14px #0003; backface-visibility: hidden; transition: transform .5s; }
+.lanyard-front { cursor: pointer; display: flex; align-items: center; flex-direction: column; padding: 22px 10px 10px; text-align: center; transform: rotateY(0); }
+.lanyard-band { position: absolute; top: 0; left: 0; right: 0; height: 48px; background: repeating-linear-gradient(135deg, transparent 0 5px, #ffffff20 5px 7px), var(--lanyard-color); }
+.lanyard-hole { position: absolute; top: 8px; left: calc(50% - 15px); width: 30px; height: 6px; border-radius: 9px; background: var(--bg); box-shadow: inset 0 1px 3px #0009; }
+.lanyard-front img { z-index: 1; width: 130px; height: 130px; flex-shrink: 0; object-fit: cover; border-radius: 10px; border: 3px solid var(--surface); box-shadow: 0 2px 6px #0003; }
+.lanyard-face strong { font-size: 16px; line-height: 1.2; margin-top: 10px; }
+.lanyard-role { display: block; color: var(--muted); font-size: 13px; line-height: 1.25; margin-top: 3px; }
+.lanyard-team { color: var(--muted); font-size: 8px; text-transform: uppercase; letter-spacing: .12em; margin-top: 7px; }
+.lanyard-barcode { width: 100%; height: 18px; margin-top: auto; border-top: 1px dashed var(--hairline); background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px, var(--ink) 12px 13px, transparent 13px 16px); background-clip: content-box; padding-top: 6px; }
+.lanyard-back { display: flex; flex-direction: column; padding: 31px 10px 10px; transform: rotateY(180deg); font-size: 11px; }
+.lanyard-back .lanyard-band { height: 24px; }
+.lanyard-back p { margin-top: 8px; line-height: 1.3; }
+.lanyard-back-toggle { position: absolute; inset: 0; width: 100%; cursor: pointer; }
+.lanyard-back > strong, .lanyard-back > .lanyard-role, .lanyard-back > p, .lanyard-tags { pointer-events: none; position: relative; } 
+.lanyard-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 8px; }
+.lanyard-tags span { border: 1px solid var(--hairline); border-radius: 20px; padding: 2px 5px; }
+.lanyard-links { position: relative; display: grid; grid-template-columns: repeat(3, 36px); justify-content: center; gap: 6px 8px; margin-top: auto; }
+.lanyard-card.is-flipped .lanyard-front { transform: rotateY(-180deg); }
+.lanyard-card.is-flipped .lanyard-back { transform: rotateY(0); }
+.lanyard-face:focus-visible, .lanyard-face a:focus-visible, .lanyard-back-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+@media (max-width: 900px) {
+  .lanyard-bar { display: none; }
+  .lanyard-row { gap: 24px 16px; }
+  .lanyard-slot { width: min(190px, calc((100% - 16px) / 2)); flex-basis: min(190px, calc((100% - 16px) / 2)); }
+  .lanyard-slot::before { content: ''; position: absolute; top: 12px; left: -8px; right: -8px; height: 9px; border-radius: 9px; background: linear-gradient(#eee, #a3a3a3 48%, #666); box-shadow: 0 3px 5px #0003; }
+  .lanyard-card { height: 270px; }
+  .lanyard-front img { width: min(110px, 100%); height: auto; aspect-ratio: 1; }
+  .lanyard-face strong { font-size: 14px; overflow-wrap: anywhere; }
+  .lanyard-role { font-size: 12px; overflow-wrap: anywhere; }
+  .lanyard-links { gap: 6px 4px; }
+}
+@media (max-width: 360px) {
+  .lanyard-front, .lanyard-back { padding-left: 6px; padding-right: 6px; }
+  .lanyard-links { gap: 5px 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .lanyard-face { transition: none; } }
+
+/* The complete lanyard swings from its rail, and settles after a mouse drag. */
+@media (prefers-reduced-motion: no-preference) {
+  .lanyard-slot { transform-origin: 50% 16px; animation: lanyard-arrive 2.2s ease-out both; }
+  .lanyard-slot:nth-child(even) { animation-delay: .12s; }
+  .lanyard-slot.is-dragging { animation: none; transform: rotate(var(--swing, 0deg)); }
+  .lanyard-slot.is-dragging .lanyard-card, .lanyard-slot.is-dragging .lanyard-clip { translate: 0 var(--pull, 0px); }
+  .lanyard-slot.is-released { animation: lanyard-release 1.3s ease-out; }
+  .lanyard-slot:not(.is-dragging):hover { animation: lanyard-hover 1.3s ease-in-out; }
+  .lanyard-cord { transition: height .55s cubic-bezier(.2, 1.5, .4, 1); }
+  .lanyard-slot.is-dragging .lanyard-cord, .lanyard-slot.is-dragging .lanyard-card, .lanyard-slot.is-dragging .lanyard-clip { transition: none; }
+  .lanyard-card, .lanyard-clip { transition: translate .55s cubic-bezier(.2, 1.5, .4, 1); }
+  .lanyard-face { transition: transform .65s cubic-bezier(.2, 1.2, .3, 1); }
+  @keyframes lanyard-arrive { 0% { transform: rotate(-5deg); } 25% { transform: rotate(4deg); } 50% { transform: rotate(-2deg); } 75% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
+  @keyframes lanyard-hover { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(3deg); } 45% { transform: rotate(-2deg); } 70% { transform: rotate(1deg); } }
+  @keyframes lanyard-release { 0% { transform: rotate(5deg); } 25% { transform: rotate(-4deg); } 50% { transform: rotate(2deg); } 75% { transform: rotate(-1deg); } 100% { transform: rotate(0); } }
+}
