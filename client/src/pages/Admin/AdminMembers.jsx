@@ -16,7 +16,7 @@ export default function AdminMembers () {
 
   const [team, setTeam] = useState([])
   const [cardKey, setCardKey] = useState('') // team card chosen for the member being edited
-  const [group, setGroup] = useState('') // Organizers | Leads | Core | ''
+  const [group, setGroup] = useState('')
   const [title, setTitle] = useState('')
   useEffect(() => {
     if (!editing) return
@@ -116,6 +116,7 @@ export default function AdminMembers () {
                   <option value='Organizers'>Organizer</option>
                   <option value='Leads'>Lead</option>
                   <option value='Core'>Core team</option>
+                  <option value='Rookie'>Rookie</option>
                 </select>
               </div>
               <div>

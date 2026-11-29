@@ -35,8 +35,8 @@ const UserSchema = mongoose.Schema({
     showBio: { type: Boolean, default: true },
     showLinks: { type: Boolean, default: true },
     hiddenByAdmin: { type: Boolean, default: false },
-    // Set by an admin: shows this member on the Team page as an organizer / lead / core member
-    teamGroup: { type: String, enum: ['Organizers', 'Leads', 'Core'] },
+    // Set by an admin to show this member in a group on the Team page
+    teamGroup: { type: String, enum: ['Organizers', 'Leads', 'Core', 'Rookie'] },
     teamRole: { type: String, maxlength: 80 },
     joinedOn: {
         type: Date,

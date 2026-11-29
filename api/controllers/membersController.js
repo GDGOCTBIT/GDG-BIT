@@ -113,7 +113,7 @@ exports.adminSave = async (req, res) => {
         if (err) return res.status(400).json({ success: false, msg: err });
         if (req.body.hiddenByAdmin !== undefined) user.hiddenByAdmin = !!req.body.hiddenByAdmin;
         if (req.body.teamGroup !== undefined) {
-            if (req.body.teamGroup && !GROUPS.includes(req.body.teamGroup)) return res.status(400).json({ success: false, msg: 'Choose Organizer, Lead or Core.' });
+            if (req.body.teamGroup && !GROUPS.includes(req.body.teamGroup)) return res.status(400).json({ success: false, msg: 'Choose Organizer, Lead, Core team or Rookie.' });
             user.teamGroup = req.body.teamGroup || undefined;
             if (!user.teamGroup) user.teamRole = undefined;
         }

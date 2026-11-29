@@ -4,7 +4,7 @@ import EmptyState from '../components/EmptyState'
 import { sized } from '../utils/images'
 import TeamLanyardRail from '../components/ui/team-lanyard-rail'
 
-const ORDER = ['Organizers', 'Leads', 'Core']
+const ORDER = ['Organizers', 'Leads', 'Core', 'Rookie']
 
 export default function Team () {
   const { items, loading, error } = useApi('/team')
@@ -21,7 +21,7 @@ export default function Team () {
   return (
     <>
       <PageHeader tag='Team' title={<>The people behind <b>GDG on Campus BIT</b></>}
-        text='Organizers and leads who plan the sessions, design the posters and keep the community running.' tone='yellow' dot='var(--yellow)' />
+        text='Meet the team that plans the sessions, designs the posters and keeps the community running.' tone='yellow' dot='var(--yellow)' />
       <section className='wrap pt-10 flex flex-col gap-14'>
         {loading && (
           <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5'>

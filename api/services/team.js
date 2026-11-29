@@ -3,9 +3,9 @@ const TeamOverride = require('../models/teamOverrideModel.js');
 const User = require('../models/userModel.js');
 const { getCommunityTeam } = require('./gdgCommunity.js');
 
-const GROUPS = ['Organizers', 'Leads', 'Core'];
-const DEFAULT_ROLE = { Organizers: 'GDGoC Organizer', Leads: 'Lead', Core: 'Core team' };
-const ORDER = { Organizers: 0, Leads: 50, Core: 80 };
+const GROUPS = ['Organizers', 'Leads', 'Core', 'Rookie'];
+const DEFAULT_ROLE = { Organizers: 'GDGoC Organizer', Leads: 'Lead', Core: 'Core team', Rookie: 'Rookie' };
+const ORDER = { Organizers: 0, Leads: 50, Core: 80, Rookie: 100 };
 
 const LINKS = ['website', 'linkedin', 'github', 'twitter', 'instagram'];
 const TEXT = ['name', 'role', 'team'];
