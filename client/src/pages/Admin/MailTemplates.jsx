@@ -3,17 +3,28 @@ import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Image from '@tiptap/extension-image'
 import Link from '@tiptap/extension-link'
+import { LuArrowLeft, LuBold, LuItalic, LuUnderline, LuList, LuListOrdered, LuHeading1, LuHeading2, LuQuote, LuLink, LuUnlink, LuImage, LuUndo2, LuRedo2, LuMinus, LuCode, LuEye, LuUpload } from 'react-icons/lu'
 import { toast } from 'sonner'
 import { api } from '../../utils/api'
 import useApi from '../../utils/useApi'
+
+const EmailImage = Image.extend({
+  addAttributes () { return { ...this.parent?.(), width: { default: null, parseHTML: el => el.getAttribute('width'), renderHTML: attrs => attrs.width ? { width: attrs.width, style: `width:${attrs.width}px;max-width:100%;height:auto` } : {} } } }
+})
 
 function Editor ({ item, close, saved }) {
   const [name, setName] = useState(item?.name || '')
   const [subject, setSubject] = useState(item?.subject || '')
   const fileRef = useRef(null)
-  const editor = useEditor({ extensions: [StarterKit, Image, Link.configure({ openOnClick: false })], content: item?.body || '<p>Hello {{name}},</p>' })
+  const [preview, setPreview] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const editor = useEditor({ extensions: [StarterKit, EmailImage, Link.configure({ openOnClick: false })], content: item?.body || '<p>Hello {{name}},</p><p>Write your message here.</p>', shouldRerenderOnTransaction: true })
   const save = async () => {
+    if (!name.trim() || !subject.trim() || !editor || editor.isEmpty) return toast.error('Add a template name, subject and message.')
+    setSaving(true)
     const res = await api(`/admin/mail-templates${item?._id ? `/${item._id}` : ''}`, { method: item?._id ? 'PUT' : 'POST', auth: true, body: { name, subject, body: editor?.getHTML() } })
+    setSaving(false)
     if (!res.success) return toast.error(res.msg)
     toast.success(res.msg); saved()
   }
@@ -27,27 +38,38 @@ function Editor ({ item, close, saved }) {
   const uploadImage = async e => {
     const file = e.target.files?.[0]; e.target.value = ''
     if (!file) return
+    setUploading(true)
     const data = new FormData(); data.append('file', file)
     const res = await api('/admin/mail-images', { method: 'POST', auth: true, body: data })
+    setUploading(false)
     if (!res.success) return toast.error(res.msg)
     editor.chain().focus().setImage({ src: res.url }).run()
   }
-  return <div className='card p-5 flex flex-col gap-3'>
-    <h2 className='title-2'>{item ? 'Edit email template' : 'New email template'}</h2>
-    <label>Template name<input className='field' value={name} onChange={e => setName(e.target.value)} /></label>
-    <label>Subject<input className='field' value={subject} onChange={e => setSubject(e.target.value)} /></label>
-    <p className='text-sm'>Placeholders: {'{{name}}'}, {'{{email}}'}, {'{{verify_url}}'}.</p>
-    <div className='flex flex-wrap gap-2'>
-      <button className='btn btn-ghost btn-sm' onClick={() => editor?.chain().focus().toggleBold().run()}>Bold</button>
-      <button className='btn btn-ghost btn-sm' onClick={() => editor?.chain().focus().toggleItalic().run()}>Italic</button>
-      <button className='btn btn-ghost btn-sm' onClick={() => editor?.chain().focus().toggleBulletList().run()}>List</button>
-      <button className='btn btn-ghost btn-sm' onClick={() => insertUrl('link')}>Link</button>
-      <button className='btn btn-ghost btn-sm' onClick={() => insertUrl('image')}>Image URL</button>
-      <button className='btn btn-ghost btn-sm' onClick={() => fileRef.current?.click()}>Upload image</button>
-      <input ref={fileRef} type='file' accept='image/png,image/jpeg,image/webp,image/gif' hidden onChange={uploadImage} />
+  const tools = [
+    ['Undo', LuUndo2, () => editor.chain().focus().undo().run(), false], ['Redo', LuRedo2, () => editor.chain().focus().redo().run(), false],
+    ['Heading 1', LuHeading1, () => editor.chain().focus().toggleHeading({ level: 1 }).run(), editor?.isActive('heading', { level: 1 })],
+    ['Heading 2', LuHeading2, () => editor.chain().focus().toggleHeading({ level: 2 }).run(), editor?.isActive('heading', { level: 2 })],
+    ['Bold', LuBold, () => editor.chain().focus().toggleBold().run(), editor?.isActive('bold')], ['Italic', LuItalic, () => editor.chain().focus().toggleItalic().run(), editor?.isActive('italic')], ['Underline', LuUnderline, () => editor.chain().focus().toggleUnderline().run(), editor?.isActive('underline')],
+    ['Bullet list', LuList, () => editor.chain().focus().toggleBulletList().run(), editor?.isActive('bulletList')], ['Numbered list', LuListOrdered, () => editor.chain().focus().toggleOrderedList().run(), editor?.isActive('orderedList')],
+    ['Quote', LuQuote, () => editor.chain().focus().toggleBlockquote().run(), editor?.isActive('blockquote')], ['Code', LuCode, () => editor.chain().focus().toggleCode().run(), editor?.isActive('code')],
+    ['Divider', LuMinus, () => editor.chain().focus().setHorizontalRule().run(), false], ['Link', LuLink, () => insertUrl('link'), editor?.isActive('link')], ['Remove link', LuUnlink, () => editor.chain().focus().unsetLink().run(), false], ['Image URL', LuImage, () => insertUrl('image'), false]
+  ]
+  const previewHtml = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#f2f4f7;font-family:Arial,sans-serif;color:#202124;padding:24px}main{background:#fff;max-width:620px;margin:auto;padding:32px;line-height:1.6}img{max-width:100%;height:auto}a{color:#1a73e8}blockquote{border-left:3px solid #dadce0;margin-left:0;padding-left:16px;color:#5f6368}@media(max-width:500px){body{padding:10px}main{padding:20px}}</style></head><body><main>${editor?.getHTML() || ''}</main></body></html>`
+  return <div className='mail-editor'>
+    <div className='mail-editor-header'><div><button className='mail-back' onClick={close}><LuArrowLeft aria-hidden='true' /> Templates</button><h2 className='title-2'>{item ? 'Edit template' : 'Create a template'}</h2><p>Build a reusable message for your community.</p></div><div className='mail-editor-actions'><button className='btn btn-ghost btn-sm' onClick={() => setPreview(!preview)}><LuEye aria-hidden='true' /> {preview ? 'Edit' : 'Preview'}</button><button className='btn btn-ink btn-sm' onClick={save} disabled={saving || uploading}>{saving ? 'Saving…' : 'Save template'}</button></div></div>
+    <div className='mail-editor-meta'><label>Template name<input className='field' placeholder='e.g. Event certificates' value={name} onChange={e => setName(e.target.value)} /></label><label>Subject line<input className='field' placeholder='e.g. Your certificate is here, {{name}}' value={subject} onChange={e => setSubject(e.target.value)} /></label></div>
+    <div className='mail-personalize'><span>Personalize</span>{[['Name', '{{name}}'], ['Email', '{{email}}'], ['Verification link', '{{verify_url}}']].map(([label, token]) => <button key={token} disabled={preview || !editor} onClick={() => editor.chain().focus().insertContent(token).run()}>+ {label}</button>)}<small>Insert at the cursor</small></div>
+    <div className='mail-compose'>
+      <div className='mail-compose-heading'><div><strong>{preview ? 'Email preview' : 'Message'}</strong><span>{preview ? 'Preview is approximate; email clients may render differently.' : 'Format your message and add images or links.'}</span></div></div>
+      {!preview && <div className='mail-toolbar' role='toolbar' aria-label='Email formatting'>
+        {tools.map(([label, Icon, action, active]) => <button key={label} title={label} aria-label={label} aria-pressed={!!active} disabled={!editor} onMouseDown={e => e.preventDefault()} onClick={action}><Icon size={17} aria-hidden='true' /></button>)}
+        <button className='mail-upload-button' disabled={uploading} onMouseDown={e => e.preventDefault()} onClick={() => fileRef.current?.click()}><LuUpload size={16} aria-hidden='true' /> {uploading ? 'Uploading…' : 'Upload image'}</button>
+        <input ref={fileRef} type='file' accept='image/png,image/jpeg,image/webp,image/gif' hidden onChange={uploadImage} />
+        {editor?.isActive('image') && <select aria-label='Image width' value={editor.getAttributes('image').width || ''} onChange={e => editor.chain().focus().updateAttributes('image', { width: e.target.value || null }).run()}><option value=''>Original size</option><option value='200'>Small</option><option value='400'>Medium</option><option value='600'>Large</option></select>}
+      </div>}
+      <div className={preview ? 'hidden' : 'mail-paper'}><EditorContent editor={editor} /></div>
+      {preview && <iframe className='mail-preview' title='Email preview' sandbox='' srcDoc={previewHtml} />}
     </div>
-    <div className='field min-h-40'><EditorContent editor={editor} /></div>
-    <div className='flex gap-2'><button className='btn btn-ink' onClick={save}>Save template</button><button className='btn btn-ghost' onClick={close}>Cancel</button></div>
   </div>
 }
 

@@ -71,19 +71,19 @@ export default function AdminMembers () {
       {loading && <p className='text-[var(--muted)]'>Loading…</p>}
       {error && <p className='text-[var(--red)]'>{error}</p>}
       {!!shown.length && (
-        <div className='card table-wrap'>
-          <table className='table'>
+        <div className='card table-wrap admin-records-wrap'>
+          <table className='table admin-records'>
             <thead><tr><th /><th>Name</th><th>Email</th><th>Joined</th><th>Page</th><th>Team</th><th /></tr></thead>
             <tbody>
               {shown.map(m => (
                 <tr key={m._id}>
-                  <td><img src={m.avatar || '/user.svg'} alt='' className='w-10 h-10 rounded-lg object-cover bg-[var(--sunken)]' /></td>
-                  <td>{m.name}</td>
-                  <td>{m.email}</td>
-                  <td>{formatDate(m.joinedOn)}</td>
-                  <td>{m.hiddenByAdmin ? <span className='pill pill-live'>hidden by admin</span> : m.isPrivate ? <span className='pill'>private</span> : <span className='pill pill-upcoming'>public</span>}</td>
-                  <td>{m.lead ? <span className='pill pill-yellow max-w-[7rem]' title={m.lead.role}><span className='truncate'>{m.lead.role}</span></span> : '—'}</td>
-                  <td className='whitespace-nowrap text-right'>
+                  <td className='admin-record-avatar'><img src={m.avatar || '/user.svg'} alt='' className='w-10 h-10 rounded-lg object-cover bg-[var(--sunken)]' /></td>
+                  <td data-label='Name'>{m.name}</td>
+                  <td data-label='Email'>{m.email}</td>
+                  <td data-label='Joined'>{formatDate(m.joinedOn)}</td>
+                  <td data-label='Page'>{m.hiddenByAdmin ? <span className='pill pill-live'>hidden by admin</span> : m.isPrivate ? <span className='pill'>private</span> : <span className='pill pill-upcoming'>public</span>}</td>
+                  <td data-label='Team'>{m.lead ? <span className='pill pill-yellow max-w-[7rem]' title={m.lead.role}><span className='truncate'>{m.lead.role}</span></span> : '—'}</td>
+                  <td data-label='Actions' className='admin-record-actions'>
                     <button className='btn btn-ghost btn-sm mr-2' onClick={() => open(m)}>Edit</button>
                     <button className='btn btn-ghost btn-sm mr-2' onClick={() => toggle(m)}>{m.hiddenByAdmin ? 'Unhide' : 'Hide'}</button>
                     <button className='btn btn-danger btn-sm btn-icon !w-9' aria-label={`Delete ${m.name}`} title='Delete member' onClick={() => remove(m)}><LuTrash2 aria-hidden='true' size={16} /></button>

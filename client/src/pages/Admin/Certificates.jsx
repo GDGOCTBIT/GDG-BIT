@@ -84,17 +84,17 @@ function Issued ({ templates, refreshKey }) {
       {error && <p className='text-[var(--red)]'>{error}</p>}
       {!loading && !error && !items.length && <EmptyState title={q ? 'No match' : 'Nothing issued yet'} />}
       {!!items.length && (
-        <div className='card table-wrap'>
-          <table className='table'>
+        <div className='card table-wrap admin-records-wrap'>
+          <table className='table admin-records'>
             <thead><tr><th>Name</th><th>Template</th><th>ID</th><th>Issued</th><th /></tr></thead>
             <tbody>
               {items.map(c => (
                 <tr key={c._id}>
-                  <td>{c.fullName}<span className='block text-xs text-[var(--muted)]'>{c.email}</span></td>
-                  <td>{c.certificate}</td>
-                  <td><code className='text-xs'>{c._id}</code></td>
-                  <td className='whitespace-nowrap'>{formatDate(c.createdAt)}</td>
-                  <td className='whitespace-nowrap text-right'>
+                  <td data-label='Name'>{c.fullName}<span className='block text-xs text-[var(--muted)]'>{c.email}</span></td>
+                  <td data-label='Template'>{c.certificate}</td>
+                  <td data-label='ID'><code className='text-xs'>{c._id}</code></td>
+                  <td data-label='Issued'>{formatDate(c.createdAt)}</td>
+                  <td data-label='Actions' className='admin-record-actions'>
                     <a className='btn btn-ghost btn-sm mr-2' href={`/cert/verify/${c._id}`} target='_blank' rel='noreferrer'>Open</a>
                     {c.templateId && <button className='btn btn-ghost btn-sm mr-2' disabled={busyId === c._id} onClick={() => download(c)}>{busyId === c._id ? '…' : 'PNG'}</button>}
                     <button className='btn btn-danger btn-sm' onClick={() => remove(c)}>Delete</button>

@@ -521,8 +521,8 @@ textarea.field {
 .admin-nav-label, .admin-kicker { font-family: var(--font-mono); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .admin-nav-label { padding: 0 .7rem; margin-bottom: .4rem; }
 .admin-nav-item { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 2.7rem; padding: .55rem .7rem; border: 0; border-radius: .7rem; color: var(--muted); background: transparent; text-align: left; font-size: .9rem; cursor: pointer; }
-.admin-nav-item:hover { color: var(--ink); background: var(--sunken); }
-.admin-nav-item[aria-current='page'] { color: var(--ink); background: var(--sunken); font-weight: 700; }
+.admin-nav-item:hover:not([aria-current='page']) { color: var(--ink); background: var(--glass-bg); }
+.admin-nav-item[aria-current='page'] { color: var(--ink); background: var(--sunken); font-weight: 700; box-shadow: inset 3px 0 var(--blue); }
 .admin-main, .admin-content { min-width: 0; }
 .admin-mobile-nav { display: none; }
 .admin-page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: .5rem 0 1.7rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--hairline); }
@@ -566,6 +566,43 @@ textarea.field {
   .admin-quick-card { min-height: 8.5rem; }
 }
 
+.mail-editor { display: flex; flex-direction: column; gap: 1.25rem; }
+.mail-editor-header { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.mail-editor-header h2 { margin-top: .7rem; font-weight: 700; }
+.mail-editor-header p { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
+.mail-back { display: inline-flex; align-items: center; gap: .4rem; border: 0; background: none; padding: 0; color: var(--muted); font-size: .85rem; cursor: pointer; }
+.mail-back:hover { color: var(--ink); }
+.mail-editor-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mail-editor-meta { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1rem; }
+.mail-editor-meta label { display: flex; flex-direction: column; gap: .4rem; font-size: .82rem; font-weight: 700; }
+.mail-personalize { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; font-size: .8rem; color: var(--muted); }
+.mail-personalize > span { font-weight: 700; color: var(--ink); margin-right: .2rem; }
+.mail-personalize button { border: 1px solid var(--hairline); border-radius: 999px; padding: .35rem .7rem; background: var(--surface); color: var(--ink); cursor: pointer; }
+.mail-personalize button:disabled { opacity: .5; cursor: default; }
+.mail-personalize small { font-size: .75rem; }
+.mail-compose { border: 1px solid var(--hairline); border-radius: 1.15rem; overflow: hidden; background: var(--surface); }
+.mail-compose-heading { padding: 1rem 1.2rem; border-bottom: 1px solid var(--hairline); }
+.mail-compose-heading strong, .mail-compose-heading span { display: block; }
+.mail-compose-heading span { color: var(--muted); font-size: .8rem; margin-top: .2rem; }
+.mail-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; padding: .6rem .8rem; border-bottom: 1px solid var(--hairline); background: var(--surface); }
+.mail-toolbar button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 2.35rem; min-height: 2.35rem; padding: .45rem; border: 0; border-radius: .5rem; color: var(--ink); background: transparent; cursor: pointer; }
+.mail-toolbar button:hover, .mail-toolbar button[aria-pressed='true'] { background: var(--sunken); }
+.mail-toolbar button:disabled { opacity: .5; cursor: default; }
+.mail-toolbar .mail-upload-button { padding-inline: .7rem; font-size: .8rem; font-weight: 700; }
+.mail-toolbar select { max-width: 9rem; min-height: 2.35rem; background: var(--surface); color: var(--ink); border: 1px solid var(--hairline); border-radius: .5rem; font-size: .8rem; }
+.mail-paper { padding: clamp(1rem, 4vw, 2.5rem); background: var(--sunken); }
+.mail-paper .tiptap { max-width: 620px; min-height: 320px; margin: auto; padding: clamp(1.25rem, 4vw, 2.5rem); outline: none; border-radius: .35rem; background: white; color: #202124; font-family: Arial, sans-serif; line-height: 1.6; box-shadow: 0 3px 14px rgba(0,0,0,.07); overflow-wrap: anywhere; }
+.mail-paper .tiptap p { margin: .75em 0; }
+.mail-paper .tiptap h1 { font-size: 2em; font-weight: 700; line-height: 1.2; }
+.mail-paper .tiptap h2 { font-size: 1.5em; font-weight: 700; line-height: 1.3; }
+.mail-paper .tiptap ul, .mail-paper .tiptap ol { padding-left: 1.5rem; list-style: revert; }
+.mail-paper .tiptap blockquote { border-left: 3px solid #dadce0; margin: 1em 0; padding-left: 1rem; color: #5f6368; }
+.mail-paper .tiptap a { color: #1a73e8; text-decoration: underline; }
+.mail-paper .tiptap img { max-width: 100%; height: auto; }
+.mail-paper .tiptap img.ProseMirror-selectednode { outline: 3px solid var(--blue); }
+.mail-preview { display: block; width: 100%; min-height: 460px; border: 0; background: #f2f4f7; }
+@media (max-width: 640px) { .mail-editor-meta { grid-template-columns: 1fr; } .mail-editor-header { align-items: start; } .mail-editor-actions { width: 100%; } .mail-paper .tiptap { min-height: 250px; } }
+
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -585,6 +622,23 @@ textarea.field {
   padding: 0.75rem 1rem;
   border-top: 1px solid var(--hairline);
   vertical-align: middle;
+}
+.admin-records-wrap .admin-records { min-width: 0; table-layout: auto; }
+.admin-records-wrap .admin-records td, .admin-records-wrap .admin-records th { white-space: normal; overflow-wrap: anywhere; padding: .75rem .7rem; }
+.admin-records .admin-record-actions { min-width: 10rem; text-align: right; }
+.admin-record-actions .btn { margin: .15rem; }
+@media (max-width: 767px) {
+  .admin-records-wrap .admin-records, .admin-records tbody, .admin-records tr, .admin-records td { display: block; width: 100%; }
+  .admin-records thead { display: none; }
+  .admin-records tr { padding: .9rem 1rem; border-bottom: 1px solid var(--hairline); }
+  .admin-records tr:last-child { border-bottom: 0; }
+  .admin-records-wrap .admin-records td { display: flex; align-items: baseline; gap: .75rem; padding: .28rem 0; border: 0; text-align: left; }
+  .admin-records td[data-label]::before { content: attr(data-label); flex: 0 0 5rem; color: var(--muted); font-size: .75rem; }
+  .admin-records td[data-label='Name'] { display: block; font-weight: 700; }
+  .admin-records td[data-label='Name']::before { display: none; }
+  .admin-records .admin-record-avatar { display: none; }
+  .admin-records-wrap .admin-records .admin-record-actions { display: block; padding-top: .6rem; }
+  .admin-records .admin-record-actions::before { display: none; }
 }
 
 /* ===================================================== certificates ==== */
