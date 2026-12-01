@@ -33,7 +33,7 @@ export default function AdminLogs () {
                 <p className='text-sm text-[var(--muted)] break-words'>By {item.actor}</p>
                 {item.fields?.length > 0 && <p className='mono text-xs text-[var(--muted)] mt-1 break-words'>Fields: {item.fields.join(', ')}</p>}
               </div>
-              <time dateTime={item.createdAt} className='mono text-xs text-[var(--muted)] whitespace-nowrap'>{formatDate(item.createdAt)} · {formatTime(item.createdAt)}</time>
+              <time dateTime={item.createdAt} className='mono text-xs text-[var(--muted)] shrink-0'>{formatDate(item.createdAt)} · {formatTime(item.createdAt)}</time>
             </article>
           ))}
         </div>

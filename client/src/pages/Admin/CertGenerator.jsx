@@ -111,7 +111,7 @@ export default function CertGenerator ({ templates, onGoTemplates, onIssued }) {
     )
 
   return (
-    <div className='grid lg:grid-cols-[22rem_1fr] gap-5 items-start'>
+    <div className='grid xl:grid-cols-[22rem_minmax(0,1fr)] gap-5 items-start'>
       <div className='card p-5 flex flex-col gap-5'>
         <div>
           <p className='mono text-xs text-[var(--muted)] mb-1'>Step 1</p>

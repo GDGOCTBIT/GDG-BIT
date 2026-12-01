@@ -243,7 +243,7 @@ export default function TemplateEditor ({ template, onClose, onSaved }) {
         <button className='btn btn-ink' onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save template'}</button>
       </div>
 
-      <div className='grid lg:grid-cols-[1fr_21rem] gap-5 items-start'>
+      <div className='grid xl:grid-cols-[minmax(0,1fr)_21rem] gap-5 items-start'>
         {/* ---------------------------------------------------------- stage */}
         <div className='flex flex-col gap-3 min-w-0'>
           <div className='grid sm:grid-cols-[1fr_auto] gap-3'>
@@ -352,7 +352,7 @@ export default function TemplateEditor ({ template, onClose, onSaved }) {
         </div>
 
         {/* -------------------------------------------------------- sidebar */}
-        <aside className='card p-4 flex flex-col gap-4 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] !overflow-y-auto'>
+        <aside className='card p-4 flex flex-col gap-4 xl:sticky xl:top-24 xl:max-h-[calc(100vh-7rem)] !overflow-y-auto'>
           <div>
             <p className='mono text-xs text-[var(--muted)] mb-2'>Elements</p>
             <div className='flex flex-col gap-1.5'>

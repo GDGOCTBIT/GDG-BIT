@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { LuLayoutDashboard, LuAward, LuMail, LuImages, LuFolderGit2, LuUsers, LuContact, LuShare2, LuLink, LuShieldCheck, LuClipboardList, LuNewspaper, LuArrowUpRight } from 'react-icons/lu'
 import { useAuthStore } from '../../store/useAuthStore'
 import { loadStats, savedStats } from '../../utils/adminPrefetch'
 import ResourceManager from './ResourceManager'
@@ -42,29 +43,72 @@ const STAT_LABELS = [
   ['projects', 'Projects added', 'var(--blue-pa)']
 ]
 
-function Overview () {
+function Overview ({ onNavigate }) {
   const [stats, setStats] = useState(savedStats)
   useEffect(() => {
     loadStats().then(r => r.success && setStats(r.stats))
   }, [])
   return (
-    <div className='grid grid-cols-2 lg:grid-cols-5 gap-4'>
-      {STAT_LABELS.map(([k, label, color]) => (
-        <div key={k} className='band p-5 sm:p-6' style={{ background: color }}>
-          <p className='mono text-xs'>{label}</p>
-          {stats ? <p className='text-4xl sm:text-5xl font-medium mt-1'>{stats[k]}</p> : <div className='skeleton rounded-lg h-10 w-16 mt-2' />}
-        </div>
-      ))}
+    <div className='admin-overview'>
+      <div className='admin-stats'>
+        {STAT_LABELS.map(([k, label, color]) => (
+          <div key={k} className='admin-stat'>
+            <span className='admin-stat-dot' style={{ background: color }} />
+            <p className='admin-stat-label'>{label}</p>
+            {stats ? <p className='admin-stat-value'>{stats[k]}</p> : <div className='skeleton rounded-lg h-10 w-16 mt-2' />}
+          </div>
+        ))}
+      </div>
+      <div className='admin-quick-header'><div><p className='admin-kicker'>QUICK ACCESS</p><h2 className='title-2'>Pick up where you left off</h2></div><p>Everything you need to run the community, in one place.</p></div>
+      <div className='admin-quick-grid'>
+        {[
+          ['certs', LuAward, 'Issue certificates', 'Design, generate and manage certificates.', 'var(--yellow-pa)'],
+          ['mail', LuMail, 'Send an email', 'Create templates and reach your members.', 'var(--blue-pa)'],
+          ['members', LuUsers, 'Manage members', 'Review member profiles and team roles.', 'var(--green-pa)'],
+          ['articles', LuNewspaper, 'Write a story', 'Create and manage Dev Daily articles.', 'var(--red-pa)']
+        ].map(([key, Icon, title, description, color]) => <button className='admin-quick-card' key={key} onClick={() => onNavigate(key)}>
+          <span className='admin-quick-icon' style={{ background: color }}><Icon size={21} aria-hidden='true' /></span>
+          <LuArrowUpRight className='admin-quick-arrow' size={19} aria-hidden='true' />
+          <strong>{title}</strong><span>{description}</span>
+        </button>)}
+      </div>
     </div>
   )
 }
 
-const TABS = [['overview', 'Overview'], ['certs', 'Certificates'], ['mail', 'Email'], ['gallery', 'Gallery'], ['projects', 'Projects'], ['team', 'Team'], ['members', 'Members'], ['settings', 'Social links'], ['links', 'Links'], ['admins', 'Admins'], ['logs', 'Logs'], ['articles', 'Dev Daily']]
+const GROUPS = [
+  { label: 'Workspace', items: [
+    ['overview', 'Overview', LuLayoutDashboard, 'A snapshot of your community.'],
+    ['certs', 'Certificates', LuAward, 'Design, issue and manage certificates.'],
+    ['mail', 'Email', LuMail, 'Compose and send emails to your community.'],
+    ['members', 'Members', LuUsers, 'Manage member profiles and roles.'],
+    ['team', 'Team', LuContact, 'Manage your community team.']
+  ] },
+  { label: 'Content', items: [
+    ['articles', 'Dev Daily', LuNewspaper, 'Create and manage articles.'],
+    ['gallery', 'Gallery', LuImages, 'Manage photos from your community.'],
+    ['projects', 'Projects', LuFolderGit2, 'Showcase projects from your community.'],
+    ['links', 'Links', LuLink, 'Manage useful community links.'],
+    ['settings', 'Social links', LuShare2, 'Update your social profiles.']
+  ] },
+  { label: 'Administration', items: [
+    ['admins', 'Admins', LuShieldCheck, 'Manage dashboard access.'],
+    ['logs', 'Activity log', LuClipboardList, 'Review recent admin activity.']
+  ] }
+]
+const SECTIONS = GROUPS.flatMap(group => group.items)
 
 export default function Admin () {
   const { user, verifyLoading } = useAuthStore()
   const navigate = useNavigate()
-  const [tab, setTab] = useState('overview')
+  const [params, setParams] = useSearchParams()
+  const tab = SECTIONS.some(([key]) => key === params.get('section')) ? params.get('section') : 'overview'
+  const current = SECTIONS.find(([key]) => key === tab)
+  const selectTab = key => {
+    const next = new URLSearchParams(params)
+    if (key === 'overview') next.delete('section'); else next.set('section', key)
+    setParams(next)
+  }
 
   useEffect(() => {
     if (!verifyLoading && !localStorage.getItem('login_token')) navigate('/auth')
@@ -74,25 +118,28 @@ export default function Admin () {
   if (!user?.isAdmin) return <div className='wrap page-top'><div className='card h-40 skeleton' /></div>
 
   return (
-    <div className='wrap page-top'>
-      <div className='band band-ink px-6 py-8 sm:px-10 sm:py-10 flex flex-col gap-2'>
-        <p className='mono text-sm text-[var(--muted)]'>{'{ admin }'}</p>
-        <h1 className='title-1'>Hi {user.firstName}, <b>manage the site</b></h1>
-        <p className='text-[var(--muted)] max-w-2xl'>
-          Events and the team list come from the GDG community page automatically. Here you design and issue
-          certificates, and add projects that appear next to the ones synced from GitHub.
-        </p>
+    <div className='admin-shell wrap page-top'>
+      <div className='admin-layout'>
+        <aside className='admin-sidebar' aria-label='Admin navigation'>
+          <div className='admin-sidebar-heading'><span className='admin-sidebar-mark'><LuLayoutDashboard size={19} aria-hidden='true' /></span><div><strong>Dashboard</strong><span>GDG on Campus BIT</span></div></div>
+          <nav aria-label='Admin sections'>
+            {GROUPS.map(group => <div className='admin-nav-group' key={group.label}>
+              <p className='admin-nav-label'>{group.label}</p>
+              {group.items.map(([key, label, Icon]) => <button key={key} className='admin-nav-item' aria-current={tab === key ? 'page' : undefined} onClick={() => selectTab(key)}><Icon size={18} aria-hidden='true' /><span>{label}</span></button>)}
+            </div>)}
+          </nav>
+        </aside>
+        <div className='admin-main'>
+          <div className='admin-mobile-nav'><label htmlFor='admin-section'>Admin section</label><select id='admin-section' className='field' value={tab} onChange={e => selectTab(e.target.value)}>{GROUPS.map(group => <optgroup key={group.label} label={group.label}>{group.items.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</optgroup>)}</select></div>
+          <header className='admin-page-heading'>
+            <div><p className='admin-kicker'>ADMIN / {current[1].toUpperCase()}</p><h1>{tab === 'overview' ? `Welcome back${user.firstName ? `, ${user.firstName}` : ''}` : current[1]}</h1><p>{current[3]}</p></div>
+            <span className='admin-heading-accent' aria-hidden='true'><i /><i /><i /><i /></span>
+          </header>
+          <div className='admin-content' key={tab}>
+            {tab === 'overview' ? <Overview onNavigate={selectTab} /> : tab === 'certs' ? <Certificates /> : tab === 'mail' ? <Mail /> : tab === 'gallery' ? <AdminGallery /> : tab === 'settings' ? <AdminSettings /> : tab === 'links' ? <AdminLinks /> : tab === 'team' ? <AdminTeam /> : tab === 'members' ? <AdminMembers /> : tab === 'admins' ? <AdminAdmins /> : tab === 'logs' ? <AdminLogs /> : tab === 'articles' ? <AdminArticles /> : <ResourceManager key={tab} config={CONFIGS[tab]} />}
+          </div>
+        </div>
       </div>
-
-      <div role='tablist' aria-label='Admin sections' className='tabs my-8'>
-        {TABS.map(([k, label]) => (
-          <button key={k} role='tab' aria-selected={tab === k} onClick={() => setTab(k)} className='tab'>
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {tab === 'overview' ? <Overview /> : tab === 'certs' ? <Certificates /> : tab === 'mail' ? <Mail /> : tab === 'gallery' ? <AdminGallery /> : tab === 'settings' ? <AdminSettings /> : tab === 'links' ? <AdminLinks /> : tab === 'team' ? <AdminTeam /> : tab === 'members' ? <AdminMembers /> : tab === 'admins' ? <AdminAdmins /> : tab === 'logs' ? <AdminLogs /> : tab === 'articles' ? <AdminArticles /> : <ResourceManager key={tab} config={CONFIGS[tab]} />}
     </div>
   )
 }
