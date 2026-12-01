@@ -10,6 +10,7 @@ const admins = require("../controllers/adminUsersController.js");
 const team = require("../controllers/teamController.js");
 const members = require("../controllers/membersController.js");
 const mailTemplates = require('../controllers/mailTemplateController');
+const mailBatches = require('../controllers/mailBatchController');
 
 const audit = require('../middleware/activityLog');
 const ActivityLog = require('../models/activityLogModel');
@@ -22,6 +23,14 @@ router.get('/admin/mail-templates', mailTemplates.list);
 router.post('/admin/mail-templates', audit('Created email template'), mailTemplates.save);
 router.put('/admin/mail-templates/:id', audit('Updated email template'), mailTemplates.save);
 router.delete('/admin/mail-templates/:id', audit('Deleted email template'), mailTemplates.remove);
+router.post('/admin/mail-images', linkUpload, mailBatches.uploadImage);
+router.get('/admin/mail-batches', mailBatches.list);
+router.get('/admin/mail-certificates', mailBatches.certificates);
+router.get('/admin/mail-certificates/:id', mailBatches.certificate);
+router.post('/admin/mail-batches', audit('Created email batch'), mailBatches.create);
+router.get('/admin/mail-batches/:id', mailBatches.get);
+router.post('/admin/mail-batches/:id/recipients/:recipientId/send', mailBatches.send);
+router.post('/admin/mail-batches/:id/recipients/:recipientId/resolve', mailBatches.resolve);
 router.get('/admin/logs', async (req, res) => {
     try {
         const page = Math.min(10000, Math.max(1, parseInt(req.query.page, 10) || 1));

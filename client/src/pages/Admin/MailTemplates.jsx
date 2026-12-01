@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Image from '@tiptap/extension-image'
@@ -10,6 +10,7 @@ import useApi from '../../utils/useApi'
 function Editor ({ item, close, saved }) {
   const [name, setName] = useState(item?.name || '')
   const [subject, setSubject] = useState(item?.subject || '')
+  const fileRef = useRef(null)
   const editor = useEditor({ extensions: [StarterKit, Image, Link.configure({ openOnClick: false })], content: item?.body || '<p>Hello {{name}},</p>' })
   const save = async () => {
     const res = await api(`/admin/mail-templates${item?._id ? `/${item._id}` : ''}`, { method: item?._id ? 'PUT' : 'POST', auth: true, body: { name, subject, body: editor?.getHTML() } })
@@ -23,17 +24,27 @@ function Editor ({ item, close, saved }) {
     if (type === 'image') editor.chain().focus().setImage({ src: url }).run()
     else editor.chain().focus().setLink({ href: url }).run()
   }
+  const uploadImage = async e => {
+    const file = e.target.files?.[0]; e.target.value = ''
+    if (!file) return
+    const data = new FormData(); data.append('file', file)
+    const res = await api('/admin/mail-images', { method: 'POST', auth: true, body: data })
+    if (!res.success) return toast.error(res.msg)
+    editor.chain().focus().setImage({ src: res.url }).run()
+  }
   return <div className='card p-5 flex flex-col gap-3'>
     <h2 className='title-2'>{item ? 'Edit email template' : 'New email template'}</h2>
     <label>Template name<input className='field' value={name} onChange={e => setName(e.target.value)} /></label>
     <label>Subject<input className='field' value={subject} onChange={e => setSubject(e.target.value)} /></label>
-    <p className='text-sm'>Use {'{{name}}'} to personalize the message.</p>
+    <p className='text-sm'>Placeholders: {'{{name}}'}, {'{{email}}'}, {'{{verify_url}}'}.</p>
     <div className='flex flex-wrap gap-2'>
       <button className='btn btn-ghost btn-sm' onClick={() => editor?.chain().focus().toggleBold().run()}>Bold</button>
       <button className='btn btn-ghost btn-sm' onClick={() => editor?.chain().focus().toggleItalic().run()}>Italic</button>
       <button className='btn btn-ghost btn-sm' onClick={() => editor?.chain().focus().toggleBulletList().run()}>List</button>
       <button className='btn btn-ghost btn-sm' onClick={() => insertUrl('link')}>Link</button>
       <button className='btn btn-ghost btn-sm' onClick={() => insertUrl('image')}>Image URL</button>
+      <button className='btn btn-ghost btn-sm' onClick={() => fileRef.current?.click()}>Upload image</button>
+      <input ref={fileRef} type='file' accept='image/png,image/jpeg,image/webp,image/gif' hidden onChange={uploadImage} />
     </div>
     <div className='field min-h-40'><EditorContent editor={editor} /></div>
     <div className='flex gap-2'><button className='btn btn-ink' onClick={save}>Save template</button><button className='btn btn-ghost' onClick={close}>Cancel</button></div>
