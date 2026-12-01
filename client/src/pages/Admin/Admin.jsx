@@ -4,6 +4,7 @@ import { useAuthStore } from '../../store/useAuthStore'
 import { loadStats, savedStats } from '../../utils/adminPrefetch'
 import ResourceManager from './ResourceManager'
 import Certificates from './Certificates'
+import MailTemplates from './MailTemplates'
 import AdminGallery from './AdminGallery'
 import AdminSettings from './AdminSettings'
 import AdminAdmins from './AdminAdmins'
@@ -58,7 +59,7 @@ function Overview () {
   )
 }
 
-const TABS = [['overview', 'Overview'], ['certs', 'Certificates'], ['gallery', 'Gallery'], ['projects', 'Projects'], ['team', 'Team'], ['members', 'Members'], ['settings', 'Social links'], ['links', 'Links'], ['admins', 'Admins'], ['logs', 'Logs'], ['articles', 'Dev Daily']]
+const TABS = [['overview', 'Overview'], ['certs', 'Certificates'], ['mail', 'Email templates'], ['gallery', 'Gallery'], ['projects', 'Projects'], ['team', 'Team'], ['members', 'Members'], ['settings', 'Social links'], ['links', 'Links'], ['admins', 'Admins'], ['logs', 'Logs'], ['articles', 'Dev Daily']]
 
 export default function Admin () {
   const { user, verifyLoading } = useAuthStore()
@@ -91,7 +92,7 @@ export default function Admin () {
         ))}
       </div>
 
-      {tab === 'overview' ? <Overview /> : tab === 'certs' ? <Certificates /> : tab === 'gallery' ? <AdminGallery /> : tab === 'settings' ? <AdminSettings /> : tab === 'links' ? <AdminLinks /> : tab === 'team' ? <AdminTeam /> : tab === 'members' ? <AdminMembers /> : tab === 'admins' ? <AdminAdmins /> : tab === 'logs' ? <AdminLogs /> : tab === 'articles' ? <AdminArticles /> : <ResourceManager key={tab} config={CONFIGS[tab]} />}
+      {tab === 'overview' ? <Overview /> : tab === 'certs' ? <Certificates /> : tab === 'mail' ? <MailTemplates /> : tab === 'gallery' ? <AdminGallery /> : tab === 'settings' ? <AdminSettings /> : tab === 'links' ? <AdminLinks /> : tab === 'team' ? <AdminTeam /> : tab === 'members' ? <AdminMembers /> : tab === 'admins' ? <AdminAdmins /> : tab === 'logs' ? <AdminLogs /> : tab === 'articles' ? <AdminArticles /> : <ResourceManager key={tab} config={CONFIGS[tab]} />}
     </div>
   )
 }

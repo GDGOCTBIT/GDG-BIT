@@ -9,6 +9,7 @@ const settings = require("../controllers/settingsController.js");
 const admins = require("../controllers/adminUsersController.js");
 const team = require("../controllers/teamController.js");
 const members = require("../controllers/membersController.js");
+const mailTemplates = require('../controllers/mailTemplateController');
 
 const audit = require('../middleware/activityLog');
 const ActivityLog = require('../models/activityLogModel');
@@ -17,6 +18,10 @@ const router = express.Router();
 router.use("/admin", isLoginToken, isAdmin);
 
 router.get("/admin/stats", c.stats);
+router.get('/admin/mail-templates', mailTemplates.list);
+router.post('/admin/mail-templates', audit('Created email template'), mailTemplates.save);
+router.put('/admin/mail-templates/:id', audit('Updated email template'), mailTemplates.save);
+router.delete('/admin/mail-templates/:id', audit('Deleted email template'), mailTemplates.remove);
 router.get('/admin/logs', async (req, res) => {
     try {
         const page = Math.min(10000, Math.max(1, parseInt(req.query.page, 10) || 1));
