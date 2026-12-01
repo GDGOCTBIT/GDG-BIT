@@ -521,8 +521,8 @@ textarea.field {
 .admin-nav-label, .admin-kicker { font-family: var(--font-mono); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .admin-nav-label { padding: 0 .7rem; margin-bottom: .4rem; }
 .admin-nav-item { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 2.7rem; padding: .55rem .7rem; border: 0; border-radius: .7rem; color: var(--muted); background: transparent; text-align: left; font-size: .9rem; cursor: pointer; }
-.admin-nav-item:hover:not([aria-current='page']) { color: var(--ink); background: var(--glass-bg); }
-.admin-nav-item[aria-current='page'] { color: var(--ink); background: var(--sunken); font-weight: 700; box-shadow: inset 3px 0 var(--blue); }
+.admin-nav-item:hover { color: var(--ink); background: var(--sunken); }
+.admin-nav-item[aria-current='page'] { color: var(--ink); background: var(--sunken); font-weight: 700; }
 .admin-main, .admin-content { min-width: 0; }
 .admin-mobile-nav { display: none; }
 .admin-page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: .5rem 0 1.7rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--hairline); }
@@ -627,6 +627,17 @@ textarea.field {
 .admin-records-wrap .admin-records td, .admin-records-wrap .admin-records th { white-space: normal; overflow-wrap: anywhere; padding: .75rem .7rem; }
 .admin-records .admin-record-actions { min-width: 10rem; text-align: right; }
 .admin-record-actions .btn { margin: .15rem; }
+.admin-icon-actions { display: inline-flex; flex-wrap: nowrap; gap: .25rem; }
+.admin-icon-actions .btn { margin: 0; width: 2.5rem; min-width: 2.5rem; }
+.admin-records-wrap .admin-team-table { width: 100%; table-layout: fixed; }
+.team-avatar-col { width: 4rem; }
+.team-name-col { width: 18%; }
+.team-role-col { width: 20%; }
+.team-links-col { width: 24%; }
+.team-email-col { width: 23%; }
+.team-action-col { width: 5rem; }
+.admin-records-wrap .admin-team-table .admin-record-actions { min-width: 0; }
+.admin-cell-truncate { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 767px) {
   .admin-records-wrap .admin-records, .admin-records tbody, .admin-records tr, .admin-records td { display: block; width: 100%; }
   .admin-records thead { display: none; }
@@ -639,6 +650,8 @@ textarea.field {
   .admin-records .admin-record-avatar { display: none; }
   .admin-records-wrap .admin-records .admin-record-actions { display: block; padding-top: .6rem; }
   .admin-records .admin-record-actions::before { display: none; }
+  .admin-team-table colgroup { display: none; }
+  .admin-team-table .admin-cell-truncate { max-width: calc(100% - 5.75rem); }
 }
 
 /* ===================================================== certificates ==== */

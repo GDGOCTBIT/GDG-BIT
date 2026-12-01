@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import useApi from '../../utils/useApi'
-import { LuTrash2 } from 'react-icons/lu'
+import { LuTrash2, LuPencil, LuEye, LuEyeOff } from 'react-icons/lu'
 import { api, formatDate } from '../../utils/api'
 
 const LINKS = [['website', 'Website'], ['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['twitter', 'X / Twitter'], ['instagram', 'Instagram']]
@@ -84,9 +84,11 @@ export default function AdminMembers () {
                   <td data-label='Page'>{m.hiddenByAdmin ? <span className='pill pill-live'>hidden by admin</span> : m.isPrivate ? <span className='pill'>private</span> : <span className='pill pill-upcoming'>public</span>}</td>
                   <td data-label='Team'>{m.lead ? <span className='pill pill-yellow max-w-[7rem]' title={m.lead.role}><span className='truncate'>{m.lead.role}</span></span> : '—'}</td>
                   <td data-label='Actions' className='admin-record-actions'>
-                    <button className='btn btn-ghost btn-sm mr-2' onClick={() => open(m)}>Edit</button>
-                    <button className='btn btn-ghost btn-sm mr-2' onClick={() => toggle(m)}>{m.hiddenByAdmin ? 'Unhide' : 'Hide'}</button>
-                    <button className='btn btn-danger btn-sm btn-icon !w-9' aria-label={`Delete ${m.name}`} title='Delete member' onClick={() => remove(m)}><LuTrash2 aria-hidden='true' size={16} /></button>
+                    <span className='admin-icon-actions'>
+                      <button className='btn btn-ghost btn-sm btn-icon' aria-label={`Edit ${m.name}`} title='Edit member' onClick={() => open(m)}><LuPencil aria-hidden='true' size={16} /></button>
+                      <button className='btn btn-ghost btn-sm btn-icon' aria-label={`${m.hiddenByAdmin ? 'Unhide' : 'Hide'} ${m.name}`} title={m.hiddenByAdmin ? 'Unhide member' : 'Hide member'} onClick={() => toggle(m)}>{m.hiddenByAdmin ? <LuEye aria-hidden='true' size={16} /> : <LuEyeOff aria-hidden='true' size={16} />}</button>
+                      <button className='btn btn-danger btn-sm btn-icon' aria-label={`Delete ${m.name}`} title='Delete member' onClick={() => remove(m)}><LuTrash2 aria-hidden='true' size={16} /></button>
+                    </span>
                   </td>
                 </tr>
               ))}

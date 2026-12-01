@@ -53,18 +53,19 @@ export default function AdminTeam () {
       {loading && <p className='text-[var(--muted)]'>Loading…</p>}
       {error && <p className='text-[var(--red)]'>{error}</p>}
       {!!shown.length && (
-        <div className='card table-wrap'>
-          <table className='table'>
+        <div className='card table-wrap admin-records-wrap'>
+          <table className='table admin-records admin-team-table'>
+            <colgroup><col className='team-avatar-col' /><col className='team-name-col' /><col className='team-role-col' /><col className='team-links-col' /><col className='team-email-col' /><col className='team-action-col' /></colgroup>
             <thead><tr><th /><th>Name</th><th>Role</th><th>Links</th><th>Linked account</th><th /></tr></thead>
             <tbody>
               {shown.map(m => (
                 <tr key={m.key}>
-                  <td><img src={m.image?.url || '/user.svg'} alt='' className='w-10 h-10 rounded-lg object-cover bg-[var(--sunken)]' /></td>
-                  <td>{m.name}</td>
-                  <td>{m.role}</td>
-                  <td>{LINKS.filter(([k]) => m[k]).map(([, l]) => l).join(', ') || '—'}</td>
-                  <td>{m.userEmail || '—'}</td>
-                  <td className='text-right'><button className='btn btn-ghost btn-sm' onClick={() => open(m)}>Edit</button></td>
+                  <td className='admin-record-avatar'><img src={m.image?.url || '/user.svg'} alt='' className='w-10 h-10 rounded-lg object-cover bg-[var(--sunken)]' /></td>
+                  <td data-label='Name'><span className='admin-cell-truncate' title={m.name}>{m.name}</span></td>
+                  <td data-label='Role'><span className='admin-cell-truncate' title={m.role}>{m.role}</span></td>
+                  <td data-label='Links'><span className='admin-cell-truncate' title={LINKS.filter(([k]) => m[k]).map(([, l]) => l).join(', ')}>{LINKS.filter(([k]) => m[k]).map(([, l]) => l).join(', ') || '—'}</span></td>
+                  <td data-label='Linked account'><span className='admin-cell-truncate' title={m.userEmail || ''}>{m.userEmail || '—'}</span></td>
+                  <td data-label='Actions' className='admin-record-actions'><button className='btn btn-ghost btn-sm' onClick={() => open(m)}>Edit</button></td>
                 </tr>
               ))}
             </tbody>
