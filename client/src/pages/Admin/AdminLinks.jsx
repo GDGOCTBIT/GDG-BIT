@@ -109,7 +109,6 @@ export default function AdminLinks () {
       <div className='flex flex-wrap items-end justify-between gap-4'>
         <div>
           <p className='eyebrow mb-2'>Public link page</p>
-          <h2 className='title-2 mb-1'>Featured links</h2>
           <p className='text-[var(--muted)] max-w-2xl'>Cards for registrations, resources, event pages, and posts. Paste a URL and a preview image is fetched automatically — or upload your own if the page has none.</p>
         </div>
         <a href='/links' target='_blank' rel='noreferrer' className='btn btn-ghost btn-sm'>View link page <LuArrowUpRight size={16} /></a>

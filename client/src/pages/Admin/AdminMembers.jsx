@@ -3,6 +3,8 @@ import { toast } from 'sonner'
 import useApi from '../../utils/useApi'
 import { LuTrash2, LuPencil, LuEye, LuEyeOff } from 'react-icons/lu'
 import { api, formatDate } from '../../utils/api'
+import AdminSearch from './AdminSearch'
+import { matchesSearch } from '../../utils/adminSearch'
 
 const LINKS = [['website', 'Website'], ['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['twitter', 'X / Twitter'], ['instagram', 'Instagram']]
 
@@ -28,7 +30,7 @@ export default function AdminMembers () {
   const norm = s => String(s || '').toLowerCase().replace(/[^a-z]/g, '')
   const suggestion = editing && !editing.lead && team.find(t => norm(t.name) === norm(editing.name))
 
-  const shown = items.filter(m => !q || `${m.name} ${m.email}`.toLowerCase().includes(q.toLowerCase()))
+  const shown = items.filter(m => matchesSearch(q, m.name, m.email, m.lead?.role, m.teamGroup))
   const open = m => { setForm({ bio: m.bio, links: { ...m.links }, hiddenByAdmin: m.hiddenByAdmin }); setEditing(m) }
   const save = async e => {
     e.preventDefault()
@@ -64,12 +66,13 @@ export default function AdminMembers () {
   return (
     <div>
       <div className='flex flex-wrap items-center justify-between gap-3 mb-2'>
-        <h2 className='title-2'>Members</h2>
-        <input className='field sm:!w-56' placeholder='Search name or email…' value={q} onChange={e => setQ(e.target.value)} />
+        <AdminSearch value={q} onChange={setQ} label='Search members' placeholder='Search members…' />
       </div>
       <p className='text-[var(--muted)] mb-5 max-w-2xl text-sm'>Members choose what to share themselves. Hide a page here if it breaks the community rules, or fix a bio or link for them.</p>
       {loading && <p className='text-[var(--muted)]'>Loading…</p>}
       {error && <p className='text-[var(--red)]'>{error}</p>}
+      {!loading && !error && q.trim() && <p className='text-sm text-[var(--muted)] mb-3'>{shown.length} matching member{shown.length === 1 ? '' : 's'}{items.length >= 1000 ? ' (searching the first 1,000 loaded)' : ''}</p>}
+      {!loading && !error && !shown.length && <p className='card p-5'>{q.trim() ? 'No members match your search.' : 'No members found.'}</p>}
       {!!shown.length && (
         <div className='card table-wrap admin-records-wrap'>
           <table className='table admin-records'>

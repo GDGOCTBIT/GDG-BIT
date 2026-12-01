@@ -54,7 +54,6 @@ export default function AdminGallery () {
   return (
     <div className='flex flex-col gap-6'>
       <div>
-        <h2 className='title-2 mb-1'>Gallery</h2>
         <p className='text-[var(--muted)]'>Photos from your events. They are resized in your browser, so big camera files are fine. Event posters from the GDG page are added to the public gallery automatically.</p>
       </div>
 

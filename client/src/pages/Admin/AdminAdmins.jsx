@@ -32,7 +32,6 @@ export default function AdminAdmins () {
   return (
     <div className='flex flex-col gap-8'>
       <div>
-        <h2 className='title-2 mb-1'>Admins</h2>
         <p className='text-[var(--muted)] max-w-2xl'>Admins can issue certificates, manage the gallery, projects, social links and other admins. Use the email the person signs in with.</p>
       </div>
 

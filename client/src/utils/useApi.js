@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from './api'
 
 // Public lists are remembered in the browser: a repeat visit paints (and starts loading images) straight
@@ -16,10 +16,13 @@ export default function useApi (path, { auth = false } = {}) {
   const [items, setItems] = useState(() => (auth ? [] : readSaved(path) || []))
   const [loading, setLoading] = useState(() => auth || !readSaved(path))
   const [error, setError] = useState('')
+  const requestId = useRef(0)
 
   const reload = useCallback(async () => {
+    const id = ++requestId.current
     if (auth || !readSaved(path)) setLoading(true)
     const res = await api(path, { auth })
+    if (id !== requestId.current) return
     if (res.success) {
       setItems(res.items || [])
       setError('')
@@ -29,7 +32,9 @@ export default function useApi (path, { auth = false } = {}) {
   }, [path, auth])
 
   useEffect(() => {
+    const counter = requestId
     reload()
+    return () => { counter.current++ }
   }, [reload])
 
   return { items, loading, error, reload }

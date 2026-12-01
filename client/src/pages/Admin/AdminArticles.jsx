@@ -72,7 +72,7 @@ export default function AdminArticles () {
     <p className='text-sm text-[var(--muted)]'>Drafts stay private. Published stories with a future date appear when that date arrives.</p>
     <div className='flex gap-3'><button className='btn btn-ink' disabled={saving || uploading}>{saving ? 'Saving…' : 'Save story'}</button><button type='button' className='btn btn-ghost' onClick={() => setEditing(null)}>Cancel</button></div>
   </form>
-  return <section><div className='flex flex-wrap justify-between items-center gap-3 mb-5'><div><p className='eyebrow'>Editorial desk</p><h2 className='title-2'>Dev Daily</h2></div><button className='btn btn-ink btn-sm' onClick={() => open(null)}>+ New story</button></div>
+  return <section><div className='flex flex-wrap justify-end items-center gap-3 mb-5'><button className='btn btn-ink btn-sm' onClick={() => open(null)}>+ New story</button></div>
     {loading ? <div className='card h-32 skeleton' /> : error ? <p role='alert'>{error}</p> : !items.length ? <div className='card-soft p-8 text-center'>No stories yet. Create your first edition.</div> : <div className='card table-wrap'><table className='table'><thead><tr><th>Story</th><th>Status</th><th>Date</th><th /></tr></thead><tbody>{items.map(item => <tr key={item._id}><td>{item.title}</td><td>{item.published ? (new Date(item.publishedAt) > new Date() ? 'Scheduled' : 'Published') : 'Draft'}</td><td>{formatDate(item.publishedAt)}</td><td className='whitespace-nowrap text-right'><button className='btn btn-ghost btn-sm' onClick={() => open(item)}>Edit</button> <button className='btn btn-danger btn-sm' onClick={() => remove(item)}>Delete</button></td></tr>)}</tbody></table></div>}
   </section>
 }

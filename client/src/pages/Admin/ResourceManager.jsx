@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import useApi from '../../utils/useApi'
 import { api } from '../../utils/api'
+import AdminSearch from './AdminSearch'
+import { matchesSearch } from '../../utils/adminSearch'
 
 const toInputDate = d => {
   if (!d) return ''
@@ -22,6 +24,7 @@ export default function ResourceManager ({ config, extra }) {
   const [q, setQ] = useState('')
   const listPath = search && q ? `/admin/${path}?q=${encodeURIComponent(q)}` : `/admin/${path}`
   const { items, loading, error, reload } = useApi(listPath, { auth: true })
+  const shown = search ? items : items.filter(item => matchesSearch(q, ...fields.map(field => Array.isArray(item[field.name]) ? item[field.name].join(' ') : String(item[field.name] || ''))))
   const [editing, setEditing] = useState(null) // null | 'new' | item
   const [form, setForm] = useState({})
   const [file, setFile] = useState(null)
@@ -87,11 +90,8 @@ export default function ResourceManager ({ config, extra }) {
   return (
     <div>
       <div className='flex flex-wrap items-center justify-between gap-3 mb-4'>
-        <h2 className='title-2'>{title}</h2>
         <div className='flex gap-2 flex-wrap w-full sm:w-auto'>
-          {search && (
-            <input className='field sm:!w-56' placeholder='Search…' value={q} onChange={e => setQ(e.target.value)} />
-          )}
+          <AdminSearch value={q} onChange={setQ} label={`Search ${title}`} placeholder={`Search ${title.toLowerCase()}…`} />
           <button className='btn btn-ink btn-sm' onClick={() => open('new')}>+ Add new</button>
         </div>
       </div>
@@ -100,11 +100,11 @@ export default function ResourceManager ({ config, extra }) {
 
       {loading && <p className='text-[var(--muted)]'>Loading…</p>}
       {error && <p className='text-[var(--red)]'>{error}</p>}
-      {!loading && !error && !items.length && (
-        <div className='card-soft p-8 text-center text-[var(--muted)]'>Nothing here yet.</div>
+      {!loading && !error && !shown.length && (
+        <div className='card-soft p-8 text-center text-[var(--muted)]'>{q.trim() ? 'No results match your search.' : 'Nothing here yet.'}</div>
       )}
 
-      {!!items.length && (
+      {!!shown.length && (
         <div className='card table-wrap'>
           <table className='table'>
             <thead>
@@ -114,7 +114,7 @@ export default function ResourceManager ({ config, extra }) {
               </tr>
             </thead>
             <tbody>
-              {items.map(item => (
+              {shown.map(item => (
                 <tr key={item._id}>
                   {columns.map(c => <td key={c.label} >{c.render(item)}</td>)}
                   <td className='whitespace-nowrap text-right'>

@@ -36,11 +36,11 @@ const CONFIGS = {
   },
 }
 const STAT_LABELS = [
-  ['users', 'Registered members', 'var(--blue-pa)'],
-  ['certificates', 'Certificates issued', 'var(--red-pa)'],
-  ['templates', 'Certificate templates', 'var(--yellow-pa)'],
-  ['photos', 'Gallery photos', 'var(--green-pa)'],
-  ['projects', 'Projects added', 'var(--blue-pa)']
+  ['users', 'Registered members', 'var(--blue-pa)', LuUsers],
+  ['certificates', 'Certificates issued', 'var(--red-pa)', LuAward],
+  ['templates', 'Certificate templates', 'var(--yellow-pa)', LuClipboardList],
+  ['photos', 'Gallery photos', 'var(--green-pa)', LuImages],
+  ['projects', 'Projects added', 'var(--blue-pa)', LuFolderGit2]
 ]
 
 function Overview ({ onNavigate }) {
@@ -51,9 +51,9 @@ function Overview ({ onNavigate }) {
   return (
     <div className='admin-overview'>
       <div className='admin-stats'>
-        {STAT_LABELS.map(([k, label, color]) => (
+        {STAT_LABELS.map(([k, label, color, Icon]) => (
           <div key={k} className='admin-stat'>
-            <span className='admin-stat-dot' style={{ background: color }} />
+            <span className='admin-stat-icon' style={{ background: color }}><Icon size={17} aria-hidden='true' /></span>
             <p className='admin-stat-label'>{label}</p>
             {stats ? <p className='admin-stat-value'>{stats[k]}</p> : <div className='skeleton rounded-lg h-10 w-16 mt-2' />}
           </div>

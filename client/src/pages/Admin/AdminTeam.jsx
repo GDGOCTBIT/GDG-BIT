@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import useApi from '../../utils/useApi'
 import { api } from '../../utils/api'
+import AdminSearch from './AdminSearch'
+import { matchesSearch } from '../../utils/adminSearch'
 
 const LINKS = [['website', 'Website'], ['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['twitter', 'X / Twitter'], ['instagram', 'Instagram']]
 const TEXT = [['name', 'Name'], ['role', 'Role'], ['team', 'Group']]
@@ -38,13 +40,12 @@ export default function AdminTeam () {
     if (res.success) { toast.success(res.msg); setEditing(null); reload() } else toast.error(res.msg)
   }
 
-  const shown = items.filter(m => !q || `${m.name} ${m.role} ${m.userEmail}`.toLowerCase().includes(q.toLowerCase()))
+  const shown = items.filter(m => matchesSearch(q, m.name, m.role, m.userEmail, m.team))
 
   return (
     <div>
       <div className='flex flex-wrap items-center justify-between gap-3 mb-2'>
-        <h2 className='title-2'>Team &amp; leads</h2>
-        <input className='field sm:!w-56' placeholder='Search…' value={q} onChange={e => setQ(e.target.value)} />
+        <AdminSearch value={q} onChange={setQ} label='Search team' placeholder='Search name, role or email…' />
       </div>
       <p className='text-[var(--muted)] mb-5 max-w-2xl text-sm'>
         People come from the GDG community page. Add a website or other links, fix a role, or link a website account so that
@@ -52,6 +53,8 @@ export default function AdminTeam () {
       </p>
       {loading && <p className='text-[var(--muted)]'>Loading…</p>}
       {error && <p className='text-[var(--red)]'>{error}</p>}
+      {!loading && !error && q.trim() && <p className='text-sm text-[var(--muted)] mb-3'>{shown.length} matching team member{shown.length === 1 ? '' : 's'}</p>}
+      {!loading && !error && !shown.length && <p className='card p-5'>{q.trim() ? 'No team members match your search.' : 'No team members found.'}</p>}
       {!!shown.length && (
         <div className='card table-wrap admin-records-wrap'>
           <table className='table admin-records admin-team-table'>

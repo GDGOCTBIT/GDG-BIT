@@ -3,6 +3,8 @@ import { toast } from 'sonner'
 import { api } from '../../utils/api'
 import useApi from '../../utils/useApi'
 import { parseCSV } from '../../utils/csv'
+import AdminSearch from './AdminSearch'
+import { matchesSearch } from '../../utils/adminSearch'
 import { renderCertificate, canvasToPdfBlob } from '../../utils/certRender'
 
 const toBase64 = blob => new Promise((resolve, reject) => {
@@ -39,7 +41,7 @@ export default function MailSend () {
   useEffect(() => () => { stop.current = true }, [])
   const options = source === 'members' ? members.filter(m => m.email).map(m => ({ id: m._id, name: m.name, email: m.email }))
     : source === 'certificates' ? certificates.map(c => ({ id: c._id, name: c.fullName, email: c.email, certificateId: c._id })) : csv
-  const visible = options.filter(m => `${m.name} ${m.email}`.toLowerCase().includes(query.toLowerCase()))
+  const visible = options.filter(m => matchesSearch(query, m.name, m.email))
   const chosen = options.filter(m => selected[m.id])
   const changeSource = value => { setSource(value); setSelected({}); setQuery('') }
   const importCsv = async e => {
@@ -101,7 +103,7 @@ export default function MailSend () {
       <label>Recipients<select className='field' value={source} onChange={e => changeSource(e.target.value)}><option value='members'>Members</option><option value='csv'>CSV upload</option><option value='certificates'>Issued certificates</option></select></label>
       {source === 'csv' && <label>CSV with name and email columns<input className='field' type='file' accept='.csv,text/csv' onChange={importCsv} /></label>}
       {source === 'certificates' && <label>Certificate design<select className='field' value={certTemplateId} onChange={e => { setCertTemplateId(e.target.value); setSelected({}) }}><option value=''>Choose a certificate design</option>{certTemplates.map(t => <option key={t._id} value={t._id}>{t.name}</option>)}</select><span className='text-sm'>Each selected recipient receives their own PDF certificate.</span></label>}
-      <div className='flex gap-2 flex-wrap'><input className='field sm:!w-64' placeholder='Search name or email' value={query} onChange={e => setQuery(e.target.value)} /><button className='btn btn-ghost btn-sm' onClick={() => setSelected(prev => ({ ...prev, ...Object.fromEntries(visible.map(m => [m.id, true])) }))}>Select visible</button><button className='btn btn-ghost btn-sm' onClick={() => setSelected({})}>Clear selection</button></div>
+      <div className='flex gap-2 flex-wrap'><AdminSearch value={query} onChange={setQuery} label='Search recipients' placeholder='Search name or email…' /><button className='btn btn-ghost btn-sm' onClick={() => setSelected(prev => ({ ...prev, ...Object.fromEntries(visible.map(m => [m.id, true])) }))}>Select visible</button><button className='btn btn-ghost btn-sm' onClick={() => setSelected({})}>Clear selection</button></div>
       <p className='text-sm'>{chosen.length} selected · {visible.length} shown {source === 'members' && '· up to 1,000 verified members'} {source === 'certificates' && '· up to 2,000 issued certificates'}</p>
       <div className='max-h-64 overflow-auto border rounded p-2'>{visible.map(m => <label key={m.id} className='flex gap-2 items-center p-2'><input type='checkbox' checked={!!selected[m.id]} onChange={e => setSelected(prev => ({ ...prev, [m.id]: e.target.checked }))} /><span>{m.name} <span className='text-xs'>({m.email || 'missing email'})</span></span></label>)}{!visible.length && <p className='p-2 text-sm'>No recipients found.</p>}</div>
       <button className='btn btn-ink self-start' onClick={create}>Review batch</button>

@@ -41,7 +41,6 @@ export default function AdminSettings () {
   return (
     <form onSubmit={save} className='flex flex-col gap-8'>
       <div>
-        <h2 className='title-2 mb-1'>Social links</h2>
         <p className='text-[var(--muted)]'>These appear in the home page “Find us online” section and the footer. Leave a field empty to hide that link.</p>
       </div>
 

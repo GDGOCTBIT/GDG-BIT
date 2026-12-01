@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import useApi from '../../utils/useApi'
 import { api, formatDate } from '../../utils/api'
@@ -6,6 +6,7 @@ import { canvasToBlob, renderCertificate, safeName, saveBlob } from '../../utils
 import EmptyState from '../../components/EmptyState'
 import CertGenerator from './CertGenerator'
 import TemplateEditor from './TemplateEditor'
+import AdminSearch from './AdminSearch'
 
 const VIEWS = [['generate', 'Generate'], ['templates', 'Templates'], ['issued', 'Issued']]
 
@@ -55,7 +56,9 @@ function Templates ({ templates, loading, reload }) {
 
 function Issued ({ templates, refreshKey }) {
   const [q, setQ] = useState('')
-  const { items, loading, error, reload } = useApi(`/admin/certs?q=${encodeURIComponent(q)}&k=${refreshKey}`, { auth: true })
+  const [search, setSearch] = useState('')
+  useEffect(() => { const timer = setTimeout(() => setSearch(q.trim()), 300); return () => clearTimeout(timer) }, [q])
+  const { items, loading, error, reload } = useApi(`/admin/certs?q=${encodeURIComponent(search)}&k=${refreshKey}`, { auth: true })
   const [busyId, setBusyId] = useState('')
 
   const download = async c => {
@@ -78,7 +81,7 @@ function Issued ({ templates, refreshKey }) {
     <div>
       <div className='flex flex-wrap items-center justify-between gap-3 mb-4'>
         <h2 className='title-2'>Issued certificates</h2>
-        <input className='field sm:!w-64' placeholder='Search name, email or ID…' aria-label='Search certificates' value={q} onChange={e => setQ(e.target.value)} />
+        <AdminSearch value={q} onChange={setQ} label='Search certificates' placeholder='Search name, email or ID…' />
       </div>
       {loading && <div className='card h-40 skeleton' />}
       {error && <p className='text-[var(--red)]'>{error}</p>}

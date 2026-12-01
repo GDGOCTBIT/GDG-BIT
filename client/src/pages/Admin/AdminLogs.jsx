@@ -21,8 +21,7 @@ export default function AdminLogs () {
   }, [page])
 
   return (
-    <section aria-labelledby='activity-heading'>
-      <h2 id='activity-heading' className='title-2'>Activity logs</h2>
+    <section aria-label='Activity logs'>
       <p className='text-[var(--muted)] mt-2 mb-6'>Successful member and admin changes appear here from the time logging was enabled.</p>
       {loading ? <div className='card h-32 skeleton' /> : error ? <p role='alert' className='card p-5'>{error}</p> : !result?.items.length ? <p className='card p-5'>No activity recorded yet.</p> : (
         <div className='card overflow-hidden'>
